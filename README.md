@@ -1,30 +1,30 @@
 # Menú digital — Antojitos Doña Mary (demo)
 
-Menú digital de restaurante con carrito y pedido directo por WhatsApp.
+Menú digital completo para restaurante: búsqueda, categorías, carrito con
+cantidades, datos del cliente y pedido armado por WhatsApp.
 **Demo en vivo:** https://sam675805-netizen.github.io/menu-dona-mary/
 
 Todos los datos (negocio, platillos, precios, teléfono) son ficticios.
 
 ## Qué incluye
 
-- Menú por categorías con precios y cantidades.
-- Carrito con total en vivo y barra fija inferior.
-- Botón "Pedir por WhatsApp": arma el mensaje con el pedido completo y lo abre listo para enviar.
-- Diseño pensado para celular.
+- Menú con búsqueda y categorías (Antojitos, Comida corrida, Bebidas, Postres).
+- Carrito completo: agregar/quitar, cantidades, subtotal por línea y total.
+- Persistencia del carrito en el navegador (localStorage).
+- Datos del cliente: nombre, tipo de entrega, dirección y notas.
+- Resumen del pedido y envío por WhatsApp con el mensaje ya armado.
+- Estados vacíos (búsqueda sin resultados, carrito vacío).
+- Diseño mobile-first, sin dependencias: un solo `index.html`.
 
-## Estructura
+## Editar
 
-| Archivo | Para qué |
-| --- | --- |
-| `index.html` | Todo el demo (HTML + CSS + JS, sin dependencias). |
-| `.github/workflows/pages.yml` | Despliegue automático a GitHub Pages en cada push a `main`. |
-| `.github/workflows/health-check.yml` | Tarea programada (cron diario) que verifica que el sitio responda 200. |
+Los platillos están en el arreglo `products` dentro de `index.html`.
+El número de WhatsApp está en la constante `WA`.
 
-## Cómo adaptarlo a un cliente
+## Tecnología
 
-1. Editar `index.html`: nombre, platillos, precios, horarios y el número de WhatsApp (constante `WA`).
-2. Hacer commit a `main`: el sitio se actualiza solo en ~1 minuto gracias al workflow.
-
-## Licencia
-
-Demo de uso libre para mostrar a clientes.
+- Un solo archivo HTML + CSS + JS, sin build.
+- Publicado con **GitHub Pages** mediante **GitHub Actions**
+  (`.github/workflows/pages.yml`).
+- Revisión diaria automática del sitio con Actions programado
+  (`.github/workflows/health-check.yml`).
