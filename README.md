@@ -22,6 +22,10 @@ Todos los datos (negocio, platillos, precios, teléfono) son ficticios.
 Los platillos están en el arreglo `products` dentro de `index.html`.
 El número de WhatsApp está en la constante `WA`.
 
+## Notas
+
+- Deploy automático a Pages en cada cambio a `main`.
+
 ## Tecnología
 
 - Un solo archivo HTML + CSS + JS, sin build.
