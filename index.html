@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antojitos Doña Mary - Menú digital</title>
+<style>
+  :root{ --rojo:#c0392b; --rojo-d:#96281b; --crema:#fdf6ec; --tinta:#2d2320; --verde:#25d366; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:system-ui,-apple-system,sans-serif;background:var(--crema);color:var(--tinta);padding-bottom:96px}
+  header{background:linear-gradient(135deg,var(--rojo),var(--rojo-d));color:#fff;padding:28px 20px 22px;text-align:center;border-radius:0 0 24px 24px;box-shadow:0 4px 14px rgba(150,40,27,.35)}
+  header .emoji{font-size:2.6rem}
+  h1{font-size:1.55rem;margin:6px 0 2px;letter-spacing:.5px}
+  .sub{opacity:.92;font-size:.9rem}
+  .badge-open{display:inline-block;margin-top:10px;background:#fff2;color:#fff;border:1px solid #fff5;padding:4px 14px;border-radius:999px;font-size:.8rem}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 16px 6px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;border:2px solid #e5d5c0;background:#fff;padding:8px 16px;border-radius:999px;font-size:.9rem;font-weight:600;color:#7a6555;cursor:pointer}
+  .tab.active{background:var(--rojo);border-color:var(--rojo);color:#fff}
+  .items{padding:10px 16px;display:grid;gap:12px}
+  .item{display:flex;gap:12px;background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 8px rgba(60,30,15,.07);align-items:center}
+  .pic{width:64px;height:64px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:2rem;flex:0 0 auto}
+  .info{flex:1;min-width:0}
+  .info h3{font-size:1rem;margin-bottom:2px}
+  .info p{font-size:.8rem;color:#8a7565;line-height:1.3}
+  .price{font-weight:800;color:var(--rojo);margin-top:4px;font-size:.95rem}
+  .qty{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+  .qty button{width:32px;height:32px;border-radius:50%;border:none;background:#f3e7d8;color:var(--rojo);font-size:1.15rem;font-weight:800;cursor:pointer}
+  .qty button.plus{background:var(--rojo);color:#fff}
+  .qty span{min-width:18px;text-align:center;font-weight:700}
+  .note{padding:14px 20px;font-size:.85rem;color:#8a7565;text-align:center}
+  .cartbar{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -4px 18px rgba(0,0,0,.12);padding:12px 16px;display:flex;align-items:center;gap:12px;border-radius:18px 18px 0 0}
+  .cartinfo{flex:1}
+  .cartinfo .count{font-size:.8rem;color:#8a7565}
+  .cartinfo .total{font-weight:800;font-size:1.15rem}
+  .orderbtn{background:var(--verde);color:#fff;border:none;padding:14px 20px;border-radius:14px;font-size:1rem;font-weight:800;display:flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 4px 12px rgba(37,211,102,.4)}
+  .orderbtn:disabled{background:#c8c0b8;box-shadow:none;cursor:default}
+  footer{text-align:center;padding:18px;font-size:.75rem;color:#b3a08e}
+  .demo-tag{position:fixed;top:10px;right:10px;background:#000a;color:#fff;font-size:.65rem;padding:3px 10px;border-radius:999px;z-index:9}
+</style>
+</head>
+<body>
+<div class="demo-tag">DEMO · datos ficticios</div>
+<header>
+  <div class="emoji">🌮</div>
+  <h1>Antojitos Doña Mary</h1>
+  <div class="sub">Cocina oaxaqueña casera · Av. Independencia 123, Centro</div>
+  <div class="badge-open">🕐 Abierto hoy · 8:00 AM – 6:00 PM</div>
+</header>
+
+<div class="tabs" id="tabs"></div>
+<div class="items" id="items"></div>
+<p class="note">Los precios incluyen todo. Pedidos también por teléfono al 951 234 5678.</p>
+
+<div class="cartbar">
+  <div class="cartinfo">
+    <div class="count" id="cartCount">0 productos</div>
+    <div class="total" id="cartTotal">$0</div>
+  </div>
+  <button class="orderbtn" id="orderBtn" disabled>🟢 Pedir por WhatsApp</button>
+</div>
+
+<footer>Menú digital de demostración · Antojitos Doña Mary es un negocio ficticio</footer>
+
+<script>
+const WA = "https://wa.me/529512345678?text=";
+const MENU = [
+  {cat:"Tlayudas", items:[
+    {n:"Tlayuda clásica", d:"Frijol, quesillo, repollo, tasajo y aguacate", p:90, e:"🫓", bg:"#fdebd0"},
+    {n:"Tlayuda de chapulines", d:"Con chapulines tostados, quesillo y salsa de chicatana", p:110, e:"🦗", bg:"#f9e4c8"},
+    {n:"Tlayuda vegetariana", d:"Frijol, quesillo, hongos, calabacitas y aguacate", p:85, e:"🥑", bg:"#e8f6e0"}]},
+  {cat:"Tacos", items:[
+    {n:"Taco de tasajo (orden de 3)", d:"Con cebollitas asadas, guacamole y salsa roja", p:75, e:"🌮", bg:"#fdebd0"},
+    {n:"Taco de chorizo (orden de 3)", d:"Chorizo oaxaqueño con papas y salsa verde", p:70, e:"🌯", bg:"#f9e4c8"}]},
+  {cat:"Bebidas", items:[
+    {n:"Agua de horchata", d:"Vaso grande, hecha en casa", p:30, e:"🥤", bg:"#e0f0f6"},
+    {n:"Agua de jamaica", d:"Vaso grande, natural", p:30, e:"🍷", bg:"#f6e0e6"},
+    {n:"Chocolate de agua", d:"Con pan de yema", p:40, e:"☕", bg:"#efe4d8"}]},
+  {cat:"Postres", items:[
+    {n:"Nicuatole", d:"Porción de nicuatole de maíz con coco", p:35, e:"🍮", bg:"#f6efe0"},
+    {n:"Plátanos con crema", d:"Con crema, granola y miel", p:45, e:"🍌", bg:"#fbf3d8"}]}
+];
+const cart = {};
+const tabsEl = document.getElementById('tabs'), itemsEl = document.getElementById('items');
+let activeCat = 0;
+MENU.forEach((c,i)=>{
+  const b = document.createElement('button');
+  b.className = 'tab' + (i===0?' active':''); b.textContent = c.cat;
+  b.onclick = ()=>{ activeCat=i; document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('active',j===i)); renderItems(); };
+  tabsEl.appendChild(b);
+});
+function key(cat,n){ return cat+'|'+n; }
+function renderItems(){
+  itemsEl.innerHTML = '';
+  MENU[activeCat].items.forEach(it=>{
+    const k = key(MENU[activeCat].cat, it.n);
+    const q = cart[k] ? cart[k].q : 0;
+    const div = document.createElement('div');
+    div.className = 'item';
+    div.innerHTML = `<div class="pic" style="background:${it.bg}">${it.e}</div>
+      <div class="info"><h3>${it.n}</h3><p>${it.d}</p><div class="price">$${it.p}</div></div>
+      <div class="qty">
+        <button aria-label="quitar" data-a="-">−</button><span>${q}</span>
+        <button class="plus" aria-label="agregar" data-a="+">+</button>
+      </div>`;
+    const [minus,plus] = div.querySelectorAll('button');
+    minus.onclick = ()=>{ change(k,it,-1); };
+    plus.onclick = ()=>{ change(k,it,1); };
+    itemsEl.appendChild(div);
+  });
+}
+function change(k,it,d){
+  if(!cart[k]) cart[k] = {it, q:0};
+  cart[k].q = Math.max(0, cart[k].q + d);
+  if(cart[k].q===0) delete cart[k];
+  renderItems(); renderCart();
+}
+function totals(){
+  let n=0,t=0;
+  for(const k in cart){ n+=cart[k].q; t+=cart[k].q*cart[k].it.p; }
+  return {n,t};
+}
+function renderCart(){
+  const {n,t} = totals();
+  document.getElementById('cartCount').textContent = n + (n===1?' producto':' productos');
+  document.getElementById('cartTotal').textContent = '$'+t;
+  document.getElementById('orderBtn').disabled = n===0;
+}
+document.getElementById('orderBtn').onclick = ()=>{
+  const {n,t} = totals(); if(!n) return;
+  let msg = "Hola, quiero hacer un pedido:\n";
+  for(const k in cart){ const c=cart[k]; msg += `\n• ${c.q} × ${c.it.n} — $${c.q*c.it.p}`; }
+  msg += `\n\nTotal: $${t}\n\n¿Para cuándo lo puedo recoger?`;
+  window.open(WA + encodeURIComponent(msg), '_blank');
+};
+renderItems(); renderCart();
+</script>
+</body>
+</html>
