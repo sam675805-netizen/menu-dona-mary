@@ -5,135 +5,225 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Antojitos Doña Mary - Menú digital</title>
 <style>
-  :root{ --rojo:#c0392b; --rojo-d:#96281b; --crema:#fdf6ec; --tinta:#2d2320; --verde:#25d366; }
+  :root{ --ink:#221d1a; --mut:#8a7d70; --card:#fff; --line:#e9e0d4; }
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:system-ui,-apple-system,sans-serif;background:var(--crema);color:var(--tinta);padding-bottom:96px}
-  header{background:linear-gradient(135deg,var(--rojo),var(--rojo-d));color:#fff;padding:28px 20px 22px;text-align:center;border-radius:0 0 24px 24px;box-shadow:0 4px 14px rgba(150,40,27,.35)}
-  header .emoji{font-size:2.6rem}
-  h1{font-size:1.55rem;margin:6px 0 2px;letter-spacing:.5px}
-  .sub{opacity:.92;font-size:.9rem}
-  .badge-open{display:inline-block;margin-top:10px;background:#fff2;color:#fff;border:1px solid #fff5;padding:4px 14px;border-radius:999px;font-size:.8rem}
-  .tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 16px 6px;scrollbar-width:none}
+  body{font-family:system-ui,-apple-system,sans-serif;background:#fdf6ec;color:var(--ink);padding-bottom:96px}
+  header{background:linear-gradient(160deg,#7c2d12,#b4541e);color:#fff7ed;padding:36px 22px 24px;text-align:center;border-radius:0 0 26px 26px}
+  header .mark{font-size:2.5rem}
+  h1{font-size:1.55rem;margin:8px 0 4px;font-weight:800;letter-spacing:.5px}
+  .tag{color:#f4d9c3;font-size:.9rem}
+  .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .chip{background:#ffffff14;border:1px solid #ffffff2e;padding:5px 13px;border-radius:999px;font-size:.76rem;color:#f4d9c3}
+  .toolbar{position:sticky;top:0;z-index:20;background:#fdf6ec;padding:12px 16px 8px;border-bottom:1px solid var(--line)}
+  .search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .search input{border:none;outline:none;flex:1;font-size:.95rem;background:transparent;color:var(--ink)}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 4px;scrollbar-width:none}
   .tabs::-webkit-scrollbar{display:none}
-  .tab{flex:0 0 auto;border:2px solid #e5d5c0;background:#fff;padding:8px 16px;border-radius:999px;font-size:.9rem;font-weight:600;color:#7a6555;cursor:pointer}
-  .tab.active{background:var(--rojo);border-color:var(--rojo);color:#fff}
-  .items{padding:10px 16px;display:grid;gap:12px}
-  .item{display:flex;gap:12px;background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 8px rgba(60,30,15,.07);align-items:center}
-  .pic{width:64px;height:64px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:2rem;flex:0 0 auto}
-  .info{flex:1;min-width:0}
-  .info h3{font-size:1rem;margin-bottom:2px}
-  .info p{font-size:.8rem;color:#8a7565;line-height:1.3}
-  .price{font-weight:800;color:var(--rojo);margin-top:4px;font-size:.95rem}
-  .qty{display:flex;align-items:center;gap:10px;flex:0 0 auto}
-  .qty button{width:32px;height:32px;border-radius:50%;border:none;background:#f3e7d8;color:var(--rojo);font-size:1.15rem;font-weight:800;cursor:pointer}
-  .qty button.plus{background:var(--rojo);color:#fff}
-  .qty span{min-width:18px;text-align:center;font-weight:700}
-  .note{padding:14px 20px;font-size:.85rem;color:#8a7565;text-align:center}
-  .cartbar{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -4px 18px rgba(0,0,0,.12);padding:12px 16px;display:flex;align-items:center;gap:12px;border-radius:18px 18px 0 0}
-  .cartinfo{flex:1}
-  .cartinfo .count{font-size:.8rem;color:#8a7565}
-  .cartinfo .total{font-weight:800;font-size:1.15rem}
-  .orderbtn{background:var(--verde);color:#fff;border:none;padding:14px 20px;border-radius:14px;font-size:1rem;font-weight:800;display:flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 4px 12px rgba(37,211,102,.4)}
-  .orderbtn:disabled{background:#c8c0b8;box-shadow:none;cursor:default}
-  footer{text-align:center;padding:18px;font-size:.75rem;color:#b3a08e}
-  .demo-tag{position:fixed;top:10px;right:10px;background:#000a;color:#fff;font-size:.65rem;padding:3px 10px;border-radius:999px;z-index:9}
+  .tab{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:999px;font-size:.82rem;font-weight:600;cursor:pointer}
+  .tab.on{background:#c2410c;border-color:#c2410c;color:#fff}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 16px}
+  .card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 3px 10px rgba(40,25,15,.08);display:flex;flex-direction:column}
+  .ph{height:104px;display:flex;align-items:center;justify-content:center;font-size:2.9rem}
+  .pbody{padding:10px 12px 12px;display:flex;flex-direction:column;flex:1}
+  .pbody h3{font-size:.92rem;margin-bottom:3px}
+  .pbody p{font-size:.72rem;color:var(--mut);line-height:1.35;flex:1}
+  .price{font-weight:800;color:#b4541e;margin:6px 0 8px;font-size:.98rem}
+  .add{background:#c2410c;color:#fff;border:none;border-radius:10px;padding:9px;font-size:.82rem;font-weight:700;cursor:pointer;width:100%}
+  .step{display:flex;align-items:center;justify-content:space-between;background:#f6f1e8;border-radius:10px;padding:4px}
+  .step button{width:32px;height:32px;border:none;border-radius:8px;background:#c2410c;color:#fff;font-size:1.05rem;font-weight:800;cursor:pointer}
+  .step b{font-size:.95rem}
+  .empty{text-align:center;padding:48px 20px;color:var(--mut)}
+  .empty .big{font-size:2.6rem;margin-bottom:10px}
+  .info{margin:6px 16px 16px;background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:0 3px 10px rgba(40,25,15,.08)}
+  .info h2{font-size:1.02rem;color:var(--ink);margin-bottom:10px;text-transform:none;letter-spacing:0;padding:0}
+  .info ul{list-style:none;font-size:.88rem;display:grid;gap:8px}
+  .info li{display:flex;gap:10px;align-items:flex-start}
+  footer{text-align:center;padding:0 18px 24px;font-size:.72rem;color:var(--mut)}
+  .demo-tag{position:fixed;top:10px;right:10px;background:#000a;color:#fff;font-size:.65rem;padding:3px 10px;border-radius:999px;z-index:60}
+  /* barra del carrito */
+  .bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex;align-items:center;justify-content:space-between;background:#1c1a19;color:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer;border:none;font-size:.95rem}
+  .bar .n{background:#c2410c;border-radius:999px;padding:2px 9px;font-weight:800;font-size:.82rem;margin-right:8px}
+  .bar .t{font-weight:800}
+  .bar.hidden{display:none}
+  /* hoja del carrito */
+  .sheet-wrap{position:fixed;inset:0;z-index:50;background:rgba(15,10,5,.55);display:none}
+  .sheet-wrap.open{display:block}
+  .sheet{position:absolute;left:0;right:0;bottom:0;max-height:88vh;background:var(--card);border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden}
+  .sheet header{background:none;color:var(--ink);padding:16px 18px 10px;text-align:left;border-radius:0;display:flex;justify-content:space-between;align-items:center}
+  .sheet header h2{font-size:1.15rem;margin:0}
+  .x{border:none;background:#f1ece3;border-radius:50%;width:32px;height:32px;font-size:1rem;cursor:pointer}
+  .sheet .scroll{overflow-y:auto;padding:0 18px 18px}
+  .line{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .line .em{font-size:1.5rem}
+  .line .mid{flex:1}
+  .line .mid b{font-size:.9rem;display:block}
+  .line .mid span{font-size:.75rem;color:var(--mut)}
+  .line .step{width:96px}
+  .line .step button{width:28px;height:28px}
+  .del{border:none;background:none;color:#c0392b;font-size:.95rem;cursor:pointer;padding:4px}
+  .totals{padding:12px 0;font-size:.9rem}
+  .totals .row{display:flex;justify-content:space-between;padding:3px 0}
+  .totals .grand{font-size:1.08rem;font-weight:800;border-top:2px solid var(--line);margin-top:6px;padding-top:8px}
+  .f{margin:10px 0}
+  .f label{display:block;font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:4px}
+  .f input,.f select,.f textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.92rem;background:#fdfbf7;color:var(--ink);outline:none;font-family:inherit}
+  .f textarea{resize:vertical;min-height:56px}
+  .send{display:flex;align-items:center;justify-content:center;gap:8px;background:#25d366;color:#fff;border:none;border-radius:12px;padding:14px;font-size:1rem;font-weight:800;cursor:pointer;width:100%;margin-top:8px;text-decoration:none}
+  .hint{font-size:.72rem;color:var(--mut);text-align:center;margin-top:8px}
+  .cempty{text-align:center;padding:26px 10px;color:var(--mut)}
+  .cempty .big{font-size:2.2rem;margin-bottom:8px}
+  .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#1c1a19;color:#fff;padding:8px 16px;border-radius:999px;font-size:.82rem;opacity:0;transition:opacity .2s;z-index:70;pointer-events:none}
 </style>
 </head>
 <body>
 <div class="demo-tag">DEMO · datos ficticios</div>
 <header>
-  <div class="emoji">🌮</div>
+  <div class="mark">🌮</div>
   <h1>Antojitos Doña Mary</h1>
-  <div class="sub">Cocina oaxaqueña casera · Av. Independencia 123, Centro</div>
-  <div class="badge-open">🕐 Abierto hoy · 8:00 AM – 6:00 PM</div>
+  <div class="tag">Comida corrida y antojitos · Cocina oaxaqueña</div>
+  <div class="chips"><span class="chip">🕐 Lun–Sáb 8:00–17:00</span><span class="chip">🛵 Entrega a domicilio</span><span class="chip">📍 Centro, Oaxaca</span></div>
 </header>
 
-<div class="tabs" id="tabs"></div>
-<div class="items" id="items"></div>
-<p class="note">Los precios incluyen todo. Pedidos también por teléfono al 951 234 5678.</p>
-
-<div class="cartbar">
-  <div class="cartinfo">
-    <div class="count" id="cartCount">0 productos</div>
-    <div class="total" id="cartTotal">$0</div>
-  </div>
-  <button class="orderbtn" id="orderBtn" disabled>🟢 Pedir por WhatsApp</button>
+<div class="toolbar">
+  <div class="search">🔎 <input id="q" type="search" placeholder="Buscar platillo..." oninput="render()"></div>
+  <div class="tabs" id="tabs"></div>
 </div>
 
+<div class="grid" id="grid"></div>
+<div class="empty" id="noResults" style="display:none"><div class="big">🧐</div>No encontramos nada con esa búsqueda.<br>Prueba con otra palabra.</div>
+
+<div class="info">
+  <h2>Sobre la cocina</h2>
+  <ul><li>👩‍🍳 <span>Recetas familiares de siempre, todo hecho el mismo día.</span></li><li>🛵 <span>Domicilio en el centro: $25 de envío, gratis desde $200.</span></li><li>💵 <span>Pago en efectivo o transferencia al recibir.</span></li></ul>
+</div>
 <footer>Menú digital de demostración · Antojitos Doña Mary es un negocio ficticio</footer>
+
+<button class="bar hidden" id="bar" onclick="openSheet()"><span><span class="n" id="barN">0</span> Ver pedido</span><span class="t" id="barT">$0</span></button>
+
+<div class="sheet-wrap" id="wrap" onclick="if(event.target===this)closeSheet()">
+  <div class="sheet">
+    <header><h2>Tu pedido</h2><button class="x" onclick="closeSheet()">✕</button></header>
+    <div class="scroll">
+      <div id="lines"></div>
+      <div class="cempty" id="cEmpty"><div class="big">🛒</div>Tu carrito está vacío.<br>Agrega algo rico del menú.</div>
+      <div id="cartBody" style="display:none">
+        <div class="totals" id="totals"></div>
+        <div id="fields"></div>
+        <button class="send" id="send" onclick="sendWA()">🟢 Enviar pedido por WhatsApp</button>
+        <div class="hint">Se abre WhatsApp con tu pedido ya escrito. No se cobra nada aquí.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
 const WA = "https://wa.me/529512345678?text=";
-const MENU = [
-  {cat:"Tlayudas", items:[
-    {n:"Tlayuda clásica", d:"Frijol, quesillo, repollo, tasajo y aguacate", p:90, e:"🫓", bg:"#fdebd0"},
-    {n:"Tlayuda de chapulines", d:"Con chapulines tostados, quesillo y salsa de chicatana", p:110, e:"🦗", bg:"#f9e4c8"},
-    {n:"Tlayuda vegetariana", d:"Frijol, quesillo, hongos, calabacitas y aguacate", p:85, e:"🥑", bg:"#e8f6e0"}]},
-  {cat:"Tacos", items:[
-    {n:"Taco de tasajo (orden de 3)", d:"Con cebollitas asadas, guacamole y salsa roja", p:75, e:"🌮", bg:"#fdebd0"},
-    {n:"Taco de chorizo (orden de 3)", d:"Chorizo oaxaqueño con papas y salsa verde", p:70, e:"🌯", bg:"#f9e4c8"}]},
-  {cat:"Bebidas", items:[
-    {n:"Agua de horchata", d:"Vaso grande, hecha en casa", p:30, e:"🥤", bg:"#e0f0f6"},
-    {n:"Agua de jamaica", d:"Vaso grande, natural", p:30, e:"🍷", bg:"#f6e0e6"},
-    {n:"Chocolate de agua", d:"Con pan de yema", p:40, e:"☕", bg:"#efe4d8"}]},
-  {cat:"Postres", items:[
-    {n:"Nicuatole", d:"Porción de nicuatole de maíz con coco", p:35, e:"🍮", bg:"#f6efe0"},
-    {n:"Plátanos con crema", d:"Con crema, granola y miel", p:45, e:"🍌", bg:"#fbf3d8"}]}
-];
-const cart = {};
-const tabsEl = document.getElementById('tabs'), itemsEl = document.getElementById('items');
-let activeCat = 0;
-MENU.forEach((c,i)=>{
-  const b = document.createElement('button');
-  b.className = 'tab' + (i===0?' active':''); b.textContent = c.cat;
-  b.onclick = ()=>{ activeCat=i; document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('active',j===i)); renderItems(); };
-  tabsEl.appendChild(b);
-});
-function key(cat,n){ return cat+'|'+n; }
-function renderItems(){
-  itemsEl.innerHTML = '';
-  MENU[activeCat].items.forEach(it=>{
-    const k = key(MENU[activeCat].cat, it.n);
-    const q = cart[k] ? cart[k].q : 0;
-    const div = document.createElement('div');
-    div.className = 'item';
-    div.innerHTML = `<div class="pic" style="background:${it.bg}">${it.e}</div>
-      <div class="info"><h3>${it.n}</h3><p>${it.d}</p><div class="price">$${it.p}</div></div>
-      <div class="qty">
-        <button aria-label="quitar" data-a="-">−</button><span>${q}</span>
-        <button class="plus" aria-label="agregar" data-a="+">+</button>
-      </div>`;
-    const [minus,plus] = div.querySelectorAll('button');
-    minus.onclick = ()=>{ change(k,it,-1); };
-    plus.onclick = ()=>{ change(k,it,1); };
-    itemsEl.appendChild(div);
-  });
+const CFG = {"addLabel": "Agregar", "cartSingular": "tu pedido", "msgIntro": "Hola, quiero hacer un pedido:", "fields": [{"id": "nombre", "label": "Tu nombre", "ph": "Ej. María López", "required": true, "msg": "Nombre"}, {"id": "entrega", "label": "Entrega", "type": "select", "options": ["A domicilio", "Para recoger"], "msg": "Entrega"}, {"id": "direccion", "label": "Dirección (si es a domicilio)", "ph": "Calle, número, colonia", "msg": "Dirección"}, {"id": "notas", "label": "Notas", "type": "textarea", "ph": "Sin cebolla, extra salsa...", "msg": "Notas"}], "products": [{"id": "tacos", "name": "Tacos dorados (3 pzs)", "desc": "De papa con pollo, crema, lechuga y queso.", "price": 60, "cat": "Antojitos", "emoji": "🌮", "bg": "#fde8d8"}, {"id": "quesa", "name": "Quesadilla", "desc": "Tortilla hecha a mano, quesillo y flor de calabaza.", "price": 45, "cat": "Antojitos", "emoji": "🫓", "bg": "#fdf3d8"}, {"id": "tlayuda", "name": "Tlayuda con tasajo", "desc": "Frijol, asiento, quesillo, aguacate y tasajo.", "price": 110, "cat": "Antojitos", "emoji": "🫓", "bg": "#f6e3d3"}, {"id": "memela", "name": "Memelas (2 pzs)", "desc": "Con frijol, queso y salsa roja o verde.", "price": 50, "cat": "Antojitos", "emoji": "🫓", "bg": "#fdecd8"}, {"id": "mole", "name": "Mole negro con arroz", "desc": "Pieza de pollo, plato fuerte con tortillas.", "price": 120, "cat": "Comida corrida", "emoji": "🍗", "bg": "#f3e2d0"}, {"id": "caldo", "name": "Caldo de pollo", "desc": "Con verduras, arroz y tortillas recién hechas.", "price": 85, "cat": "Comida corrida", "emoji": "🍲", "bg": "#fdefd8"}, {"id": "enchiladas", "name": "Enchiladas verdes", "desc": "Con pollo, crema, queso y cebolla.", "price": 95, "cat": "Comida corrida", "emoji": "🍽️", "bg": "#e9f3d8"}, {"id": "agua", "name": "Agua fresca (1 L)", "desc": "Horchata, jamaica o tamarindo.", "price": 35, "cat": "Bebidas", "emoji": "🥤", "bg": "#ddeefd"}, {"id": "cafe", "name": "Café de olla", "desc": "Con piloncillo y canela.", "price": 25, "cat": "Bebidas", "emoji": "☕", "bg": "#efe3d3"}, {"id": "flan", "name": "Flan casero", "desc": "Rebanada con cajeta.", "price": 40, "cat": "Postres", "emoji": "🍮", "bg": "#fdf0d8"}, {"id": "nicuatole", "name": "Nicuatole", "desc": "Postre de maíz, porción individual.", "price": 35, "cat": "Postres", "emoji": "🍧", "bg": "#ffe4ec"}]};
+const KEY = "cart_menu";
+let cart = {};
+try{ cart = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; }catch(e){ cart = {}; }
+let cat = "Todo";
+const $ = id => document.getElementById(id);
+const money = n => "$" + n.toLocaleString("es-MX");
+
+function save(){ localStorage.setItem(KEY, JSON.stringify(cart)); }
+function count(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
+function total(){ return Object.entries(cart).reduce((a,[id,q])=>{ const p=CFG.products.find(p=>p.id===id); return a + (p? p.price*q : 0); },0); }
+
+function renderTabs(){
+  const cats = ["Todo", ...new Set(CFG.products.map(p=>p.cat))];
+  $("tabs").innerHTML = cats.map(c=>`<button class="tab ${c===cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join("");
 }
-function change(k,it,d){
-  if(!cart[k]) cart[k] = {it, q:0};
-  cart[k].q = Math.max(0, cart[k].q + d);
-  if(cart[k].q===0) delete cart[k];
-  renderItems(); renderCart();
+
+function render(){
+  renderTabs();
+  const q = ($("q").value||"").toLowerCase().trim();
+  const list = CFG.products.filter(p =>
+    (cat==="Todo" || p.cat===cat) &&
+    (!q || (p.name+" "+p.desc+" "+p.cat).toLowerCase().includes(q)));
+  $("noResults").style.display = list.length ? "none" : "block";
+  $("grid").innerHTML = list.map(p=>{
+    const q2 = cart[p.id]||0;
+    const ctl = q2===0
+      ? `<button class="add" onclick="setQty('${p.id}',1)">＋ ${CFG.addLabel}</button>`
+      : `<div class="step"><button onclick="setQty('${p.id}',${q2-1})">−</button><b>${q2}</b><button onclick="setQty('${p.id}',${q2+1})">＋</button></div>`;
+    return `<div class="card">
+      <div class="ph" style="background:${p.bg}">${p.emoji}</div>
+      <div class="pbody"><h3>${p.name}</h3><p>${p.desc}</p>
+      <div class="price">${money(p.price)}${p.unit? " <small style='font-weight:400;color:var(--mut)'>"+p.unit+"</small>":""}</div>
+      ${ctl}</div></div>`;
+  }).join("");
+  const n = count(), t = total();
+  $("bar").classList.toggle("hidden", n===0);
+  $("barN").textContent = n;
+  $("barT").textContent = money(t);
+  if ($("wrap").classList.contains("open")) renderSheet();
 }
-function totals(){
-  let n=0,t=0;
-  for(const k in cart){ n+=cart[k].q; t+=cart[k].q*cart[k].it.p; }
-  return {n,t};
+
+function setQty(id, q){
+  if (q<=0) delete cart[id]; else cart[id]=q;
+  save(); render();
+  if (q>0 && (cart[id]===1 && q===1)) toast("Agregado a " + CFG.cartSingular);
 }
-function renderCart(){
-  const {n,t} = totals();
-  document.getElementById('cartCount').textContent = n + (n===1?' producto':' productos');
-  document.getElementById('cartTotal').textContent = '$'+t;
-  document.getElementById('orderBtn').disabled = n===0;
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.style.opacity=1; setTimeout(()=>t.style.opacity=0,1200); }
+
+function openSheet(){ $("wrap").classList.add("open"); renderSheet(); }
+function closeSheet(){ $("wrap").classList.remove("open"); }
+
+function renderSheet(){
+  const ids = Object.keys(cart);
+  $("cEmpty").style.display = ids.length ? "none" : "block";
+  $("cartBody").style.display = ids.length ? "block" : "none";
+  $("lines").innerHTML = ids.map(id=>{
+    const p = CFG.products.find(p=>p.id===id); if(!p) return "";
+    const q = cart[id];
+    return `<div class="line">
+      <div class="em">${p.emoji}</div>
+      <div class="mid"><b>${p.name}</b><span>${money(p.price)}${p.unit? " "+p.unit : ""}</span></div>
+      <div class="step"><button onclick="setQty('${id}',${q-1})">−</button><b>${q}</b><button onclick="setQty('${id}',${q+1})">＋</button></div>
+      <button class="del" onclick="setQty('${id}',0)" title="Quitar">🗑</button>
+    </div>`;
+  }).join("");
+  const t = total();
+  $("totals").innerHTML =
+    ids.map(id=>{ const p=CFG.products.find(p=>p.id===id); return `<div class="row"><span>${cart[id]} × ${p.name}</span><span>${money(p.price*cart[id])}</span></div>`; }).join("") +
+    `<div class="row grand"><span>Total</span><span>${money(t)}</span></div>`;
+  if (!$("fields").dataset.built){
+    $("fields").innerHTML = CFG.fields.map(f=>{
+      if (f.type==="select") return `<div class="f"><label>${f.label}</label><select id="f_${f.id}" onchange="updSummary()">${f.options.map(o=>`<option>${o}</option>`).join("")}</select></div>`;
+      if (f.type==="textarea") return `<div class="f"><label>${f.label}</label><textarea id="f_${f.id}" placeholder="${f.ph||""}" oninput="updSummary()"></textarea></div>`;
+      return `<div class="f"><label>${f.label}</label><input id="f_${f.id}" type="${f.type||"text"}" placeholder="${f.ph||""}" oninput="updSummary()"></div>`;
+    }).join("");
+    $("fields").dataset.built = "1";
+  }
 }
-document.getElementById('orderBtn').onclick = ()=>{
-  const {n,t} = totals(); if(!n) return;
-  let msg = "Hola, quiero hacer un pedido:\n";
-  for(const k in cart){ const c=cart[k]; msg += `\n• ${c.q} × ${c.it.n} — $${c.q*c.it.p}`; }
-  msg += `\n\nTotal: $${t}\n\n¿Para cuándo lo puedo recoger?`;
-  window.open(WA + encodeURIComponent(msg), '_blank');
-};
-renderItems(); renderCart();
+
+function fval(id){ const el = $("f_"+id); return el ? el.value.trim() : ""; }
+
+function compose(){
+  const ids = Object.keys(cart);
+  const L = [];
+  L.push(CFG.msgIntro);
+  L.push("");
+  ids.forEach(id=>{ const p=CFG.products.find(p=>p.id===id); L.push(`• ${cart[id]} × ${p.name} — ${money(p.price*cart[id])}`); });
+  L.push("");
+  L.push(`Total: ${money(total())}`);
+  L.push("");
+  CFG.fields.forEach(f=>{ const v=fval(f.id); if (v) L.push(`${f.msg||f.label}: ${v}`); });
+  return L.join("\n");
+}
+
+function updSummary(){ /* los campos se leen al enviar; nada que redibujar */ }
+
+function sendWA(){
+  if (!Object.keys(cart).length) return;
+  const req = CFG.fields.find(f=>f.required);
+  if (req && !fval(req.id)){ toast("Falta: " + req.label); $("f_"+req.id).focus(); return; }
+  window.open(WA + encodeURIComponent(compose()), "_blank");
+}
+
+render();
 </script>
 </body>
 </html>
